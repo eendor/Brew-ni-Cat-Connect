@@ -24,8 +24,9 @@ export type VisitFacts = Readonly<{
   days: string;
   /** Days with their own hours, like "Sunday 1 PM – 9 PM"; may be empty. */
   others: string;
-  /** "Saturday"; empty when the shop opens every day. */
-  closedDay: string;
+  /** The line under CLOSED, like "Every Saturday" or "Except Wednesday";
+   * empty when the shop opens every day. */
+  closed: string;
   shopSign: string;
   neighborSign: string;
   street: string;
@@ -39,10 +40,28 @@ export type VisitFacts = Readonly<{
 function signWords(open: boolean, facts: VisitFacts): [string, string] {
   if (!facts.hours) return open ? ["OPENING", "SOON"] : ["CLOSED", "FOR NOW"];
   if (open) return ["OPEN", facts.hours.toUpperCase()];
-  return [
-    "CLOSED",
-    facts.closedDay ? `EVERY ${facts.closedDay.toUpperCase()}` : "AFTER HOURS",
-  ];
+  return ["CLOSED", facts.closed ? facts.closed.toUpperCase() : "AFTER HOURS"];
+}
+
+/**
+ * One centered line, at the largest size up to `size` that fits the board,
+ * down to `min`. Only past `min` does maxWidth narrow the letters.
+ */
+function fitLine(
+  g: CanvasRenderingContext2D,
+  text: string,
+  y: number,
+  font: (px: number) => string,
+  size: number,
+  min: number,
+) {
+  let px = size;
+  g.font = font(px);
+  while (px > min && g.measureText(text).width > 920) {
+    px -= 2;
+    g.font = font(px);
+  }
+  g.fillText(text, 512, y, 920);
 }
 
 /** Painted sign face: enamel paint on a dark board, lit by the studio rig. */
@@ -71,21 +90,25 @@ function signFace(
   g.textAlign = "center";
   g.fillStyle = color;
   const [word, line] = signWords(open, facts);
-  g.font = `900 250px ${display}`;
-  g.fillText(word, 512, 300, 920);
+  fitLine(g, word, 300, (px) => `900 ${px}px ${display}`, 250, 180);
   g.fillStyle = "#F4F1EA";
-  g.font = `800 104px ${display}`;
-  g.fillText(line, 512, 438, 920);
+  fitLine(g, line, 438, (px) => `800 ${px}px ${display}`, 104, 64);
   g.fillStyle = "#B9B3C2";
-  g.font = `800 34px ${body}`;
   const notes = !facts.hours
     ? []
     : open
       ? [facts.days, facts.others]
       : [`Open ${facts.days} ${facts.hours}`, facts.others];
-  // maxWidth squeezes a long line instead of letting it run off the board
+  // bigger than the old 34 px so the hours still read on a phone
   notes.forEach((note, index) =>
-    g.fillText(note.toUpperCase(), 512, 510 + index * 48, 920),
+    fitLine(
+      g,
+      note.toUpperCase(),
+      516 + index * 52,
+      (px) => `800 ${px}px ${body}`,
+      44,
+      30,
+    ),
   );
   return canvasTexture(canvas);
 }

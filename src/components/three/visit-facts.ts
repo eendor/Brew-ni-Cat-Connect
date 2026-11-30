@@ -1,13 +1,16 @@
 import { siteConfig } from "@/config/site";
 import {
-  closedDays,
   daysLabel,
   formatRange,
-  joinList,
   landmarkName,
   openRuns,
 } from "@/lib/site-content/format";
-import type { AddressContent, HoursContent } from "@/lib/site-content/types";
+import type {
+  AddressContent,
+  HoursContent,
+  WeekDay,
+} from "@/lib/site-content/types";
+import { WEEK_DAYS } from "@/lib/site-content/types";
 
 import type { VisitFacts } from "./scenes/visit";
 
@@ -34,9 +37,47 @@ export function visitFacts(
     others: others
       .map((run) => `${daysLabel(run.days, style)} ${formatRange(run.hours)}`)
       .join(" · "),
-    closedDay: joinList(closedDays(hours)),
+    closed: closedLine(hours),
     shopSign: siteConfig.shortName,
     neighborSign: landmarkName(address),
     street: address.street,
   };
+}
+
+/**
+ * Days short enough for the sign: one day keeps its full name, three or more
+ * days in a row become a range. "Wednesday", "Sat & Sun", "Mon–Thu & Sat".
+ */
+function signDays(days: readonly WeekDay[]) {
+  if (days.length === 1) return daysLabel(days, "long");
+  const items: string[] = [];
+  let run: WeekDay[] = [];
+  const close = () => {
+    if (run.length >= 3) items.push(daysLabel(run, "short"));
+    else items.push(...run.map((day) => daysLabel([day], "short")));
+    run = [];
+  };
+  for (const day of days) {
+    const last = run.at(-1);
+    if (last && WEEK_DAYS.indexOf(day) !== WEEK_DAYS.indexOf(last) + 1) close();
+    run.push(day);
+  }
+  close();
+  return items.length > 1
+    ? `${items.slice(0, -1).join(", ")} & ${items.at(-1)}`
+    : (items[0] ?? "");
+}
+
+/**
+ * The line under CLOSED. When the shop opens on fewer days than it closes,
+ * it names the open days instead: "Except Wednesday" rather than six names
+ * squeezed onto the board.
+ */
+function closedLine(hours: HoursContent) {
+  const open = WEEK_DAYS.filter((day) => hours.days[day] !== null);
+  const closed = WEEK_DAYS.filter((day) => hours.days[day] === null);
+  if (open.length === 0 || closed.length === 0) return "";
+  return open.length < closed.length
+    ? `Except ${signDays(open)}`
+    : `Every ${signDays(closed)}`;
 }

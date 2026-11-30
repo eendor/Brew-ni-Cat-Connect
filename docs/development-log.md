@@ -1,7 +1,7 @@
 # Development Log
 
 **Document version:** 0.1 Draft\
-**Last updated:** 2026-11-25
+**Last updated:** 2026-11-30
 
 This log records completed work and observed evidence. Planned work is explicitly identified and is not reported as implemented or tested.
 
@@ -2390,3 +2390,11 @@ This log records completed work and observed evidence. Planned work is explicitl
 - **Testing:** The signed `./gradlew assembleRelease`, `apksigner verify --print-certs` (the release key), `sha256sum` and `stat -c %s` for `latest.json`, and `npx eslint` and `npx prettier --check` on the changed files.
 - **Known limitations:** I didn't install 1.0.8 on a phone or look at the fixed sign in a browser before publishing; CI runs the unit and browser tests.
 
+## 2026-11-30 — Menu breadcrumb, the Contact jump and the sign's closed side
+
+- **Phase:** 9
+- **Task:** Remove the Home / Menu breadcrumb from the Menu page, stop the Contact page's "Find us" section from jumping when the 3D sign loads, and make the sign's closed side readable when the shop opens on only a few days.
+- **Summary:** The Menu page no longer shows the breadcrumb above "Current catalog"; the other pages keep theirs. On Contact and in the Home visit section, the Flip the sign button appeared only once the 3D sign was drawn, so the section grew by 64 px: on a computer the address and hours beside the sign moved down 32 px, and on a phone everything under the sign moved down 64 px. The button now holds its space from the start, hidden and disabled until the sign is ready. Before the page hydrates, the HTML holds both the 3D box and the plain sign, and CSS shows the one the visitor will get (the plain one for reduced motion), so a fresh load doesn't jump either. The closed side listed every closed day ("EVERY MONDAY, TUESDAY, WEDNESDAY, THURSDAY, SATURDAY, AND SUNDAY" while only Friday was open) and squeezed the letters to fit. When the shop opens on fewer days than it closes, the sign now names the open days ("EXCEPT WEDNESDAY"); otherwise it lists the closed days, with short names and ranges when there are several ("EVERY SAT & SUN", "EVERY FRI–SUN"). Each line shrinks to fit the board instead of being squeezed, and the small hours lines are bigger (44 px instead of 34 px on the texture) so they read on a phone. The words still come from the saved hours (TC-P4-222).
+- **Tests:** TC-P4-008 now also checks the "Every" and "Except" lines.
+- **Testing:** `npx prettier --write` and `npx eslint` on the changed files, `npx tsc --noEmit`, and `python3 -I scripts/validate_phase0_docs.py`. A Playwright script clicked Contact from About at 1920 × 1080 and 390 × 844 and logged where the section sat. On the live site, the text beside the sign moved from 696 to 728 px and the next section from 1378 to 1442 px when the sign appeared, and on a phone the next section moved from 1614 to 1678 px. On a local dev server with this branch, nothing moved after the first frame (728 and 1442 px on a computer, 1678 px on a phone). The same script flipped the sign for the screenshots in `docs/evidence/phase-9/site-fixes/`.
+- **Known limitations:** A browser that can't draw 3D for a reason CSS can't see (no WebGL 2) still swaps the 3D box for the plain sign once, after the page loads. I didn't look at the reduced-motion path in a browser; CI's TC-P4-005 covers it.
