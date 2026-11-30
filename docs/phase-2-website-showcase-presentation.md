@@ -1,8 +1,8 @@
 *Project:* Brew ni Cat Connect
 *Phase:* Phase 2 — Public Showcase Website
-*Presenter / Pitcher:* Rizjie
-*Status:* Presentation Preparation
-*Last Updated:* 2026-09-05
+*Prepared by:* Rizjie
+*Status:* Not presented. The Phase 2 presentation and pitch did not take place, so this file keeps Rizjie's preparation notes and his review of the live Phase 2 site (section 7).
+*Last Updated:* 2026-11-30
 
 ## 1. Presentation Objective
 
@@ -300,7 +300,7 @@ Reviewed by Rizjie against the live Phase 2 pages.
 
 ### Needs Confirmation
 
-- Reservation feature / way to reserve — needs confirmation with Popot before deciding whether this belongs in Phase 2 scope or a later phase. **Update (2026-10-30):** closed. On 2026-10-28 the owner said no to table reservations, because customers might not show up.
+- Reservation feature / way to reserve — needs confirmation with the owner before deciding whether this belongs in Phase 2 scope or a later phase. **Update (2026-10-30):** closed. On 2026-10-28 the owner said no to table reservations, because customers might not show up.
 
 ## 8. Presenter Readiness Checklist
 
@@ -317,4 +317,4 @@ Reviewed by Rizjie against the live Phase 2 pages.
 
 Current status:
 
-Phase 2 presentation materials are being prepared before independent QA. Live-site review is complete. Of the 8 logged observations, 4 have been resolved (Cat Treats placement, gallery layout gaps, map location, menu card alignment). Remaining open items — rider/pickup visibility on the Menu page, and mobile navigation visibility — are refinements that do not affect Phase 2 scope and do not block the presentation. Product photos and swipeable menu cards are noted as future suggestions. The reservation feature requires confirmation with Popot before scoping. **Update (2026-10-30):** the owner said no to reservations on 2026-10-28, so there is nothing to scope.
+Phase 2 presentation materials are being prepared before independent QA. Live-site review is complete. Of the 8 logged observations, 4 have been resolved (Cat Treats placement, gallery layout gaps, map location, menu card alignment). Remaining open items — rider/pickup visibility on the Menu page, and mobile navigation visibility — are refinements that do not affect Phase 2 scope and do not block the presentation. Product photos and swipeable menu cards are noted as future suggestions. The reservation feature requires confirmation with the owner before scoping. **Update (2026-10-30):** the owner said no to reservations on 2026-10-28, so there is nothing to scope. **Update (2026-11-30):** the Phase 2 presentation did not take place; the final presentation of the whole system is on 2026-12-02.

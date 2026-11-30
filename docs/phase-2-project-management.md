@@ -3,8 +3,8 @@
 *Project:* Brew ni Cat Connect
 *Phase:* Phase 2 — Public Showcase Website
 *Project Manager:* Van
-*Status:* In Progress / Pre-QA Team Integration
-*Last Updated:* 2026-08-26
+*Status:* Closed. Phase 2 merged on 2026-09-16 after Renier's independent QA (PR #6).
+*Last Updated:* 2026-11-30
 
 ## 1. Phase 2 Objective
 
@@ -91,6 +91,8 @@ Current status:
 Independent Phase 2 QA pending.
 
 ### Rizjie — Presenter / Pitcher
+
+**Update (2026-11-30):** the Phase 2 presentation and pitch did not take place. Rizjie's merged Phase 2 work is the presentation notes and his review of the live site in [`phase-2-website-showcase-presentation.md`](phase-2-website-showcase-presentation.md) (PR #5).
 
 Current responsibilities:
 

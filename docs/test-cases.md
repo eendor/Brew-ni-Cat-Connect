@@ -3,8 +3,10 @@
 **Project:** Brew ni Cat Connect
 **Specification version:** 0.1 Draft
 **Test record version:** Living record, updated with the online orders (PR #41), the 2026-10-24 shop hours (PR #43) and the cart emptying at the order summary (PR #61)
-**Date:** 2026-10-28 (first drafted 2026-08-24)
+**Date:** 2026-10-28 (first drafted 2026-08-24); status note 2026-11-30
 **Status:** Phases 1 and 2 merged, Phase 2 after independent QA (PR #6); the Phase 3 ordering core, cart and checkout merged (PRs #7, #14 and #20); the 3D and motion layer merged in PR #23 and its follow-ups in PR #24; the rider delivery flow updated in PR #25; the shared Phase 4 order types added in PR #38
+
+**Current status (2026-11-30):** The latest CI run on `main` (commit `a382c25`) passed 1209 Vitest tests in 124 files and 78 Playwright tests. The website, the Android app (1.0.8) and the POS integration are live, online pickup orders opened on 2026-11-02, and the Messenger assistant answers people with a role on the Meta app. Phase 9 (QA) is in progress, and the final presentation is on 2026-12-02. The sections below keep their dated history, and [`development-log.md`](development-log.md) records every later change.
 
 ## 1. Scope and Status Rules
 

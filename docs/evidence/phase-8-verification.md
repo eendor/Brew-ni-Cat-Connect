@@ -19,6 +19,8 @@ None.
 - Renier: Phase 8 integrated QA, branch `test/p8-integrated-qa-main` (a new section of `docs/test-cases.md`).
 - Docs closeout references: PR #112 noted earlier for the TWA/web closeout table rows above.
 
+Update 2026-11-30: Rodnee's `feat/p8-native-games-ads` merged as [#152](https://github.com/eendor/Brew-ni-Cat-Connect/pull/152). Renier's Phase 8 integrated QA merged as [#148](https://github.com/eendor/Brew-ni-Cat-Connect/pull/148); it tested the TWA build from #146, which the native app (#150 and #151, ADR-036) replaced.
+
 ## Release
 
-The v1.0.0 release and its APK are Not published yet. Rodnee's release was due Fri Nov 13; update 2026-11-13: the date is not confirmed yet.
+The v1.0.0 release and its APK are Not published yet. Rodnee's release was due Fri Nov 13; update 2026-11-13: the date is not confirmed yet. Update 2026-11-30: v1.0.0 is recorded in #156, and the current release is 1.0.8 (#195).

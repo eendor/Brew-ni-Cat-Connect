@@ -2,9 +2,11 @@
 
 **Project:** Brew ni Cat Connect
 **Version:** 0.1 Draft
-**Date:** 2026-10-18 (first drafted 2026-08-18)
+**Date:** 2026-10-18 (first drafted 2026-08-18); status note 2026-11-30
 **Phase:** Living standards through Phase 3
 **Document status:** Phases 1 and 2 are merged; Phase 2 passed Renier's independent QA (PR #6). Phase 3 browser-side ordering and the 3D and motion layer are merged (PRs #7, #14, #20, #23 and #24); their rules are in §19.
+
+**Current status (2026-11-30):** The website, the Android app (1.0.8) and the POS integration are live, online pickup orders opened on 2026-11-02, and the Messenger assistant answers people with a role on the Meta app. Phase 9 (QA) is in progress, and the final presentation is on 2026-12-02. The sections below keep their dated history, and [`development-log.md`](development-log.md) records every later change.
 
 ## 1. Purpose and Current State
 

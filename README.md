@@ -1,106 +1,167 @@
+<div align="center">
+
+<img src="public/images/branding/brew-ni-cat-logo.png" alt="Brew ni Cat logo" width="112">
+
 # Brew ni Cat Connect
 
-**Course:** ICT05a Applications Development & Emerging Technologies\
-**Development status:** Phase 3 — Menu and Ordering Experience is complete (closed on 2026-10-30 after a final check of `main`). Phase 4 — Cloud backend and customer accounts is complete (closed on 2026-11-06 after the integrated QA and a final check of `main`): online pickup orders, with Place order on for the live site since 2026-11-02 after the POS order screen was ready, customer accounts and profiles, live website content, and the POS product editor. Phase 5 — Order tracking and loyalty is in progress. Phase 6 — Existing POS integration is complete (closed on 2026-11-07 after the integrated QA and a final check of `main`): online orders reach the POS tablet live, staff move them through the order steps, and completed orders become POS sales. Phase 8 — Native Kotlin/Compose Android app (Phase 1 ordering [PR #150](https://github.com/eendor/Brew-ni-Cat-Connect/pull/150), Phase 2 Google PKCE sign-in & account journeys [PR #151](https://github.com/eendor/Brew-ni-Cat-Connect/pull/151), Phase 3 waiting mini-games & waiting/completed order ads). Update 2026-11-17: Android app [v1.0.0 released](https://github.com/eendor/Brew-ni-Cat-Connect/releases/tag/v1.0.0).\
-**Live site:** <https://brew-ni-cat-connect.vercel.app>\
-**Android app:** [BrewNiCatConnect.apk, latest release](https://github.com/eendor/Brew-ni-Cat-Connect/releases/latest) (v1.0.8; Android 8.0 or later)\
-**Specification version:** 0.1 Draft (living specification)\
-**Last updated:** 2026-11-25
+**Order ahead, follow the order live, collect coins and play with the café cats: on the web, on Android and in Messenger.**
 
-Brew ni Cat Connect is the customer-facing omnichannel platform for Brew ni Cat Coffee Shop in Kabacan, Cotabato. It complements the existing Brew ni Cat POS; it does not recreate or expose the POS.
+The customer platform for Brew ni Cat Coffee Shop in Kabacan, Cotabato. It works with the shop's existing Brew ni Cat POS instead of replacing it.
+
+[![CI](https://github.com/eendor/Brew-ni-Cat-Connect/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eendor/Brew-ni-Cat-Connect/actions/workflows/ci.yml)
+[![Android app](https://img.shields.io/github/v/release/eendor/Brew-ni-Cat-Connect?label=Android%20app&logo=android&logoColor=white&color=1f6b45)](https://github.com/eendor/Brew-ni-Cat-Connect/releases/latest)
+[![Live site](https://img.shields.io/website?url=https%3A%2F%2Fbrew-ni-cat-connect.vercel.app&label=live%20site&logo=vercel)](https://brew-ni-cat-connect.vercel.app)
+[![Last commit](https://img.shields.io/github/last-commit/eendor/Brew-ni-Cat-Connect/main)](https://github.com/eendor/Brew-ni-Cat-Connect/commits/main)
+[![License](https://img.shields.io/badge/license-proprietary-lightgrey)](LICENSE)
+
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres_%2B_Realtime-3ecf8e?logo=supabase&logoColor=white)
+![three.js](https://img.shields.io/badge/three.js-3D-000000?logo=threedotjs&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-7f52ff?logo=kotlin&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-smart_replies-8e75b2?logo=googlegemini&logoColor=white)
+![Messenger](https://img.shields.io/badge/Messenger-assistant-0866ff?logo=messenger&logoColor=white)
+
+**[Open the live site](https://brew-ni-cat-connect.vercel.app)** · **[Download the Android app](https://github.com/eendor/Brew-ni-Cat-Connect/releases/latest)** · [Documentation](#documentation) · [Development log](docs/development-log.md)
+
+</div>
+
+---
+
+**Academic title:** Development of an Omnichannel Online Ordering and Intelligent Customer Engagement System for Brew ni Cat Coffee Shop\
+**Course:** ICT05a Applications Development & Emerging Technologies\
+**Status:** Live for pickup orders since 2026-11-02. Phase 9 (final QA) is in progress, and the final presentation is on 2026-12-02.\
+**Android app:** v1.0.8, Android 8.0 or later, installed and updated from the website\
+**Specification version:** 0.1 Draft (living specification)\
+**Last updated:** 2026-11-30
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/readme/home-desktop.jpg" alt="The home page on a laptop, with the 3D matcha drink in front of the word MATCHA"><br><sub>Home, with the 3D drink showcase</sub></td>
+    <td width="50%" align="center"><img src="docs/images/readme/games-desktop.jpg" alt="The cat games page with the Cat cups and Lucky paw games in pixel art"><br><sub>Cat games that earn coins</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/readme/home-phone.jpg" width="190" alt="The home page on a phone"><br><sub>Website on a phone</sub></td>
+    <td align="center"><img src="docs/evidence/phase-8/android-app/native-menu-sheet.png" width="190" alt="Choosing a size and add-ons in the Android app"><br><sub>Android app: sizes and add-ons</sub></td>
+    <td align="center"><img src="docs/evidence/phase-8/android-app/native-order-tracking.png" width="190" alt="An order's live status in the Android app, from Order sent to Picked up"><br><sub>Android app: live order status</sub></td>
+    <td align="center"><img src="docs/evidence/phase-9/games/pixel-arcade-list-phone.png" width="190" alt="The pixel-art arcade list on a phone"><br><sub>Free arcade on a phone</sub></td>
+  </tr>
+</table>
+
+The website shots were taken from the live site on 2026-11-30, while the shop is closed for renovation, so the banner at the top says so.
+
+## What It Does
+
+### Website
+
+- **Home and menu.** A three.js drink showcase with GSAP motion, light and night themes, and the live menu from the shop's database, with sizes, add-ons, deals and favorites.
+- **Online pickup ordering.** Cart, checkout and **Place order**, with payment by Cash or GCash at pickup. Rider delivery stays with local riders: checkout prepares a summary the customer sends to a rider.
+- **Live order status.** Order sent, accepted, preparing, ready for pickup and picked up, updated in real time.
+- **Accounts.** Google sign-in, profile, order history, reorder and favorites.
+- **Coins and rewards.** Orders and the cat games earn coins, which buy rewards or a discount at checkout. There is also a free arcade with a pixel-art look.
+- **Reviews.** Ratings and reviews from signed-in customers.
+- **Shop facts from the POS.** Hours, closures, contact details and rider services come from saved data the owner edits in the POS, so they are never hard-coded.
+- **Privacy.** Privacy Policy, Terms and an in-app data request form, plus an installable web app with an offline page.
+
+### Android app
+
+- A native Kotlin and Jetpack Compose app (ADR-036) with the menu, cart, Place order, live status, Google sign-in, coins, rewards, favorites, reviews and games.
+- It installs and updates from the website: a signed APK with `latest.json` (ADR-038). A Google Play build is prepared (ADR-039) and waits for the Play Console account.
+
+### Messenger assistant
+
+- A webhook for the shop's Facebook Page that answers with buttons: the menu, the opening hours, and ordering and tracking orders inside the chat.
+- Gemini writes smart replies to typed questions (ADR-031). Without it, customers get the buttons and a staff reply.
+
+### Brew ni Cat POS integration
+
+- Online orders show up on the shop's POS. Staff move them through each status, and completed orders become POS sales. A status change can be undone within five minutes.
+- The owner changes the hours, the Closed today switch and the website content from the POS.
+
+## How It Fits Together
+
+```mermaid
+flowchart LR
+  W["Website<br/>Next.js on Vercel"] --> API["Next.js server<br/>/api/orders · /api/messenger · /api/reviews"]
+  A["Android app<br/>Kotlin + Compose"] -->|Place order| API
+  M["Facebook Messenger"] -->|webhook| API
+  W -->|menu, accounts, live status| DB[("Supabase<br/>Postgres · Auth · Realtime · RLS")]
+  A -->|menu, accounts, live status| DB
+  API --> DB
+  API -.->|smart replies| G["Gemini API"]
+  POS["Brew ni Cat POS"] <-->|online orders, sales, shop facts| DB
+```
+
+The publishable Supabase key in the website's JavaScript is public by design. Row Level Security limits it to public content: the menu, deals, add-ons, the rewards list, the site content and the POS app releases. Customer, order, review and POS sales tables are closed to the public key.
 
 ## Project Status
 
-| Area                                    | Status                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phase 0 specification                   | Version 0.1 Draft complete                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Phase 1 web foundation                  | Independently tested and approved by Renier; merged 2026-08-23 as `11c546d` ([PR #1](https://github.com/eendor/Brew-ni-Cat-Connect/pull/1))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Phase 2 public showcase                 | Merged 2026-09-16 as `ae002f1` ([PR #2](https://github.com/eendor/Brew-ni-Cat-Connect/pull/2)) after Renier's independent QA ([report](docs/phase-2-qa-report.md), [PR #6](https://github.com/eendor/Brew-ni-Cat-Connect/pull/6))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Phase 3 browser-side ordering           | Merged: the ordering core ([PR #7](https://github.com/eendor/Brew-ni-Cat-Connect/pull/7)), Van's cart drawer, cart page and checkout ([PR #14](https://github.com/eendor/Brew-ni-Cat-Connect/pull/14)) and Shan's checkout validation ([PR #20](https://github.com/eendor/Brew-ni-Cat-Connect/pull/20)). Checkout ends in an order summary that the customer sends to the shop. Closed on 2026-10-30 with cart tests ([PR #33](https://github.com/eendor/Brew-ni-Cat-Connect/pull/33)), the phone cart bar ([PR #42](https://github.com/eendor/Brew-ni-Cat-Connect/pull/42)), the integrated QA and phone check ([PR #60](https://github.com/eendor/Brew-ni-Cat-Connect/pull/60)), the cart fix it led to ([PR #61](https://github.com/eendor/Brew-ni-Cat-Connect/pull/61)), cart line editing ([PR #65](https://github.com/eendor/Brew-ni-Cat-Connect/pull/65)) and the icon layout check with its button fix ([PR #66](https://github.com/eendor/Brew-ni-Cat-Connect/pull/66))                                                                                                                                                                                                                                                                                                                                           |
-| Phase 4 cloud backend and accounts      | Complete (closed on 2026-11-06). All feature work is merged: online pickup orders ([PR #41](https://github.com/eendor/Brew-ni-Cat-Connect/pull/41)), with Place order on for the live site since 2026-11-02 ([PR #85](https://github.com/eendor/Brew-ni-Cat-Connect/pull/85)), customer accounts ([PR #58](https://github.com/eendor/Brew-ni-Cat-Connect/pull/58)) and profiles with linked orders ([PR #94](https://github.com/eendor/Brew-ni-Cat-Connect/pull/94)), live website content ([PR #69](https://github.com/eendor/Brew-ni-Cat-Connect/pull/69)) and the POS product editor ([PR #73](https://github.com/eendor/Brew-ni-Cat-Connect/pull/73), [PR #75](https://github.com/eendor/Brew-ni-Cat-Connect/pull/75)). The integrated QA on `main` ([PR #101](https://github.com/eendor/Brew-ni-Cat-Connect/pull/101)) and the final check ([PR #102](https://github.com/eendor/Brew-ni-Cat-Connect/pull/102)) are done                                                                                                                                                                                                                                                                                                                                                                                               |
-| Phase 5 order tracking and loyalty      | In progress. Order history and reorder ([PR #87](https://github.com/eendor/Brew-ni-Cat-Connect/pull/87), [PR #96](https://github.com/eendor/Brew-ni-Cat-Connect/pull/96)), live order tracking ([PR #93](https://github.com/eendor/Brew-ni-Cat-Connect/pull/93)), favorites ([PR #103](https://github.com/eendor/Brew-ni-Cat-Connect/pull/103)), the ratings and reviews plan ([PR #97](https://github.com/eendor/Brew-ni-Cat-Connect/pull/97)), and the Privacy Policy with data deletion steps ([PR #107](https://github.com/eendor/Brew-ni-Cat-Connect/pull/107), [PR #108](https://github.com/eendor/Brew-ni-Cat-Connect/pull/108)) are merged. Update 2026-11-13: loyalty points and rewards ([PR #123](https://github.com/eendor/Brew-ni-Cat-Connect/pull/123)), ratings and reviews on the website ([PR #120](https://github.com/eendor/Brew-ni-Cat-Connect/pull/120), [PR #125](https://github.com/eendor/Brew-ni-Cat-Connect/pull/125)), the account home and data requests ([PR #130](https://github.com/eendor/Brew-ni-Cat-Connect/pull/130)) and the integrated QA ([PR #129](https://github.com/eendor/Brew-ni-Cat-Connect/pull/129)) are merged too. Still waiting: the POS screen that hides reviews (Rodnee), reward corrections and account closure (FR-056, FR-043, not built), and Rodnee's final check |
-| Phase 6 existing POS integration        | Complete (closed on 2026-11-07). Staff change online order statuses and completed orders become POS sales ([PR #62](https://github.com/eendor/Brew-ni-Cat-Connect/pull/62)), with undo ([PR #88](https://github.com/eendor/Brew-ni-Cat-Connect/pull/88)); the POS Online orders screen and split payment are in the POS repository. Closed with the integrated QA and final check ([PR #104](https://github.com/eendor/Brew-ni-Cat-Connect/pull/104))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Phase 7 Messenger assistant             | In progress. The Messenger assistant webhook is merged ([PR #106](https://github.com/eendor/Brew-ni-Cat-Connect/pull/106)), with buttons inside the replies ([PR #109](https://github.com/eendor/Brew-ni-Cat-Connect/pull/109)), ordering and order status inside Messenger (PR #113 to #118, #121) and the answer to "are you open?" (PR #128). Update 2026-11-13: smart replies (ADR-031, `feat/messenger-smart-replies`) answer typed questions from the shop's facts with Google's Gemini, reply to likes, stickers and photos, drop the "automated assistant" line, and leave rider orders, offers (no reply for ice and supplier offers), jobs, lost items and complaints to the staff. Waiting for Renier's Phase 7 integrated QA (`docs/test-cases.md` section 43) and this documentation closeout before the final run marks the phase complete.                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Phase 8 Android app                     | In progress. Native Kotlin and Compose customer app: Phase 1 ordering ([PR #150](https://github.com/eendor/Brew-ni-Cat-Connect/pull/150), ADR-036), Phase 2 Google PKCE sign-in, encrypted Keystore tokens, loyalty/rewards, order history & reorder, favorites, profile, reviews & data requests ([PR #151](https://github.com/eendor/Brew-ni-Cat-Connect/pull/151)), and Phase 3 waiting mini-games popup & waiting/completed order ads (`feat/p8-native-games-ads`). Earlier PWA/offline foundation merged in [PR #105](https://github.com/eendor/Brew-ni-Cat-Connect/pull/105). ~~Awaiting v1.0.0 APK release & Renier's integrated QA.~~ Update 2026-11-17: [v1.0.0 released](https://github.com/eendor/Brew-ni-Cat-Connect/releases/tag/v1.0.0) with the signed `BrewNiCatConnect.apk`, after the iOS 27 UI kit rebuild ([PR #153](https://github.com/eendor/Brew-ni-Cat-Connect/pull/153)), five free-play arcade games ([PR #154](https://github.com/eendor/Brew-ni-Cat-Connect/pull/154)) and the Phase 8 integrated QA record ([PR #148](https://github.com/eendor/Brew-ni-Cat-Connect/pull/148)). The checks on a real phone (MAN-P8-007 to MAN-P8-009, MAN-P8-023, MAN-P8-024) are still to run.                                                                                                               |
-| Menu presentation                       | Product photos, card layout, the order dialog and header polish merged in PRs #16 to #18                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 3D and motion layer                     | The Night Shift Glow redesign (ADR-014) on three.js and GSAP merged in [PR #23](https://github.com/eendor/Brew-ni-Cat-Connect/pull/23); phone checks, tap targets and the duplicate-photo cleanup followed in [PR #24](https://github.com/eendor/Brew-ni-Cat-Connect/pull/24)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Light theme                             | Daylight Glass (ADR-022), the shop's cream and deep green with frosted glass panels, replaced the dark look in [PR #68](https://github.com/eendor/Brew-ni-Cat-Connect/pull/68)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| Live website content                    | The shop's hours, contact details, address, payments, notice, About text, gallery and riders come from saved data, and the showcase and takeout box prices from the live menu (FR-085 – FR-087, ADR-017), in [PR #69](https://github.com/eendor/Brew-ni-Cat-Connect/pull/69). Until the table is on the live database, the site shows its fallback copy. The table is now on the live database, as recorded in [PR #73](https://github.com/eendor/Brew-ni-Cat-Connect/pull/73)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| Rider delivery and social icons         | Rider flow and local rider list in [PR #25](https://github.com/eendor/Brew-ni-Cat-Connect/pull/25); decorative Facebook/TikTok and contact icons (inline Lucide/Simple Icons shapes, no icon package) in [PR #26](https://github.com/eendor/Brew-ni-Cat-Connect/pull/26)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Read-only current menu                  | Live publishable runtime verified; manually disabled RLS was a production security blocker until PR #41 restored it on 2026-10-24                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Server-side orders and accounts         | Merged in [PR #41](https://github.com/eendor/Brew-ni-Cat-Connect/pull/41) for pickup: server revalidation, single order creation and order references (FR-021, FR-024, FR-025), off on the live site until the POS order screen is ready; customer accounts in Phase 4. Place order has been on for the live site since 2026-11-02 ([PR #85](https://github.com/eendor/Brew-ni-Cat-Connect/pull/85)), and customer accounts merged in [PR #58](https://github.com/eendor/Brew-ni-Cat-Connect/pull/58) and [PR #94](https://github.com/eendor/Brew-ni-Cat-Connect/pull/94)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Online payment and delivery             | Deferred until the owner approves the rules                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Messenger, Android, and POS integration | POS integration is complete (Phase 6); the Messenger assistant is done (Phase 7) in [PR #106](https://github.com/eendor/Brew-ni-Cat-Connect/pull/106), with buttons inside the replies in [PR #109](https://github.com/eendor/Brew-ni-Cat-Connect/pull/109), and the Meta app is being published with Standard Access, so only people with a role on the app get replies until it is live; ~~the Android app (Phase 8) is deferred to its approved roadmap phase~~ Update 2026-11-17: the Android app (Phase 8) is released as [v1.0.0](https://github.com/eendor/Brew-ni-Cat-Connect/releases/tag/v1.0.0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Phase | Scope                               | Status                                                                                                                               | Key pull requests                                                                                                                                                                                                                                                                                                          |
+| ----- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | Specification and architecture      | Complete                                                                                                                             | [Evidence](docs/evidence/phase-0-verification.md)                                                                                                                                                                                                                                                                          |
+| 1     | Web foundation                      | Merged 2026-08-23 after Renier's approval                                                                                            | [#1](https://github.com/eendor/Brew-ni-Cat-Connect/pull/1)                                                                                                                                                                                                                                                                 |
+| 2     | Public showcase and live menu       | Merged 2026-09-16 after Renier's independent QA                                                                                      | [#2](https://github.com/eendor/Brew-ni-Cat-Connect/pull/2), [#6](https://github.com/eendor/Brew-ni-Cat-Connect/pull/6)                                                                                                                                                                                                     |
+| 3     | Menu and ordering experience        | Closed 2026-10-30                                                                                                                    | [#7](https://github.com/eendor/Brew-ni-Cat-Connect/pull/7), [#14](https://github.com/eendor/Brew-ni-Cat-Connect/pull/14), [#20](https://github.com/eendor/Brew-ni-Cat-Connect/pull/20), [#23](https://github.com/eendor/Brew-ni-Cat-Connect/pull/23)                                                                       |
+| 4     | Cloud backend and customer accounts | Closed 2026-11-06; Place order live since 2026-11-02                                                                                 | [#41](https://github.com/eendor/Brew-ni-Cat-Connect/pull/41), [#69](https://github.com/eendor/Brew-ni-Cat-Connect/pull/69), [#85](https://github.com/eendor/Brew-ni-Cat-Connect/pull/85), [#94](https://github.com/eendor/Brew-ni-Cat-Connect/pull/94)                                                                     |
+| 5     | Order tracking, loyalty and reviews | Live; Renier's integrated QA passed; closeout waits for the POS review screen, coin corrections, account closure and the final check | [#87](https://github.com/eendor/Brew-ni-Cat-Connect/pull/87), [#93](https://github.com/eendor/Brew-ni-Cat-Connect/pull/93), [#103](https://github.com/eendor/Brew-ni-Cat-Connect/pull/103), [#120](https://github.com/eendor/Brew-ni-Cat-Connect/pull/120), [#123](https://github.com/eendor/Brew-ni-Cat-Connect/pull/123) |
+| 6     | POS integration                     | Closed 2026-11-07                                                                                                                    | [#62](https://github.com/eendor/Brew-ni-Cat-Connect/pull/62), [#88](https://github.com/eendor/Brew-ni-Cat-Connect/pull/88), [#104](https://github.com/eendor/Brew-ni-Cat-Connect/pull/104)                                                                                                                                 |
+| 7     | Messenger assistant                 | Live for people with a role on the Meta app; Renier's integrated QA passed; final check pending                                      | [#106](https://github.com/eendor/Brew-ni-Cat-Connect/pull/106), [#113](https://github.com/eendor/Brew-ni-Cat-Connect/pull/113), [#116](https://github.com/eendor/Brew-ni-Cat-Connect/pull/116), [#128](https://github.com/eendor/Brew-ni-Cat-Connect/pull/128)                                                             |
+| 8     | Android app                         | Released, now v1.0.8; Google Play build prepared                                                                                     | [#150](https://github.com/eendor/Brew-ni-Cat-Connect/pull/150), [#151](https://github.com/eendor/Brew-ni-Cat-Connect/pull/151), [releases](https://github.com/eendor/Brew-ni-Cat-Connect/releases)                                                                                                                         |
+| 9     | Final QA and handover               | In progress                                                                                                                          | [Development log](docs/development-log.md)                                                                                                                                                                                                                                                                                 |
+| —     | Online payment and in-app delivery  | Deferred until the owner approves the rules                                                                                          | —                                                                                                                                                                                                                                                                                                                          |
 
-Evidence for each Phase 3 pull request is in [`docs/evidence/phase-3-verification.md`](docs/evidence/phase-3-verification.md). Evidence for each Phase 4 pull request is in [`docs/evidence/phase-4-verification.md`](docs/evidence/phase-4-verification.md). Evidence for each Phase 5 pull request is in [`docs/evidence/phase-5-verification.md`](docs/evidence/phase-5-verification.md). Evidence for each Phase 6 pull request is in [`docs/evidence/phase-6-verification.md`](docs/evidence/phase-6-verification.md). Evidence for each Phase 7 pull request is in [`docs/evidence/phase-7-verification.md`](docs/evidence/phase-7-verification.md). Evidence for each Phase 8 pull request is in [`docs/evidence/phase-8-verification.md`](docs/evidence/phase-8-verification.md).
-
-## What the Site Does
-
-- **Home:** a 3D showcase that steps through five featured items (Matcha, Cat-Feine, Takoyaki, Fries and Buldak Carbo), the visit facts, an about preview, a gallery preview and the visit details.
-- **Menu:** the current catalog, read from Supabase at browser runtime, with category tabs, plain photo cards and an order dialog for the option or size, flavor and quantity.
-- **About:** restrained facts confirmed for the business.
-- **Gallery:** 30 curated, approved shop and customer photos, newest Facebook favorites first. The 3D photo ring uses only the photos without people.
-- **Contact:** location, opening hours, the payment methods (Cash or GCash) and the takeout box with its menu price, all from the saved shop content and the live menu since PR #69, social links with decorative icons, and how rider delivery works, with the six local rider services and their Facebook pages. The same icon set appears in the footer, home visit facts, mobile menu, rider cards and checkout.
-- **Cart and cart drawer:** kept in the browser (`localStorage`), with prices rechecked against the current catalog.
-- **The shop's cats:** 3D cats built with three.js after the shop's own cats stroll across the top of the footer, free, with a soft meow on page transitions (the footer's "Cat sounds" switch turns it off) and a cat-paw cursor. In November and December a cosy coffee-cup sleigh glides behind them with Luna, a mama cat soon, resting inside with her kittens.
-- **Checkout:** three steps (details, review, and the order summary). For pickup, the customer chooses Cash or GCash at the counter, then copies the summary into Messenger or reads it out on the phone. For rider delivery, the customer adds a delivery address and sends the summary to one of the listed local riders, who orders it at the shop and delivers it; the delivery fee, timing and payment are agreed with the rider. Nothing is written to a server.
-
-The 3D scenes load after the static page. Visitors who prefer reduced motion, or whose browser lacks WebGL 2, get the static page. Old menu-poster artwork is a visual reference only and is not the source of current names or prices.
+Each phase has an evidence register in [`docs/evidence/`](docs/evidence/) with every pull request, its tests and its result.
 
 ## Tech Stack
 
-- Next.js 16.3.8 with App Router
-- React and React DOM 19.2.8
-- TypeScript 5.9.3
-- Tailwind CSS 4.3.3
-- three.js 0.186.1 for the 3D scenes
-- GSAP 3.15.0 with ScrollTrigger and SplitText for motion
-- anime.js 4.5.0 for the shop's cat parade in the footer (ADR-032)
-- Supabase JavaScript 2.112.3 for public read-only catalog access
-- Vitest 4.1.11 and Testing Library
-- Playwright 1.62.1
-- ESLint 9.39.5 and Prettier 3.9.6
+| Part          | Built with                                                                                         |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| Website       | Next.js 16.4 (App Router), React 19.2, TypeScript 5.9, Tailwind CSS 4.3                            |
+| 3D and motion | three.js 0.186, GSAP 3.15 with ScrollTrigger and SplitText, anime.js 4.5 for the cat parade        |
+| Backend       | Supabase: Postgres with Row Level Security, Auth with Google sign-in, Realtime, database functions |
+| Android app   | Kotlin and Jetpack Compose, Android 8.0 or later                                                   |
+| Messenger     | Meta Messenger Platform webhook, Gemini API for smart replies                                      |
+| Hosting       | Vercel for the website and API, GitHub Releases for the APK                                        |
+| Quality       | Vitest and Testing Library, Playwright, ESLint, Prettier, GitHub Actions                           |
 
-Exact versions, licenses and third-party assets are recorded in [`docs/software-and-apis.md`](docs/software-and-apis.md).
+Exact versions, licenses and third-party assets are in [`docs/software-and-apis.md`](docs/software-and-apis.md).
 
-## Requirements
+## Getting Started
 
-- Node.js 24.x (`package.json` permits `>=24.0.0 <25`; `.nvmrc` selects 24)
-- npm 12.x
+### Requirements
+
+- Node.js 24.x (`package.json` permits `>=24.0.0 <25`; `.nvmrc` selects 24) and npm 12.x
 - Python 3.10+ for the dependency-free specification validator
-- Git
-- GitHub access if cloning the private repository
+- JDK 21 and the Android SDK, only to build the Android app (see [`android/README.md`](android/README.md))
 
-## Installation
+### Install and run
 
 ```bash
 git clone https://github.com/eendor/Brew-ni-Cat-Connect.git
 cd Brew-ni-Cat-Connect
 npm ci
-```
-
-## Environment Configuration
-
-Copy `.env.example` to `.env.local` and supply deployment-appropriate public values through a local or managed environment store:
-
-```text
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-```
-
-The browser runtime uses only these two public variables. `.env.example` also lists `NEXT_PUBLIC_SUPABASE_ANON_KEY` and the server-side names for environment parity; the current site does not read them. `SUPABASE_SECRET_KEY` is privileged and server-only: it must never reach browser code or take a `NEXT_PUBLIC_` prefix. `.env.local` and other value-bearing environment files are ignored, and credentials must never be committed. The Messenger webhook also reads the server-only `MESSENGER_APP_SECRET`, `MESSENGER_VERIFY_TOKEN` and `MESSENGER_PAGE_ACCESS_TOKEN`, and, optionally, `GEMINI_API_KEY` and `GEMINI_MODELS` for smart replies (ADR-031). Without `GEMINI_API_KEY`, typed questions get an "our staff will reply" message with the buttons.
-
-The initial public probes returned an empty catalog; those **BEFORE** captures remain as failure-state evidence. After RLS was manually disabled on the relevant catalog tables during Phase 2, the website's publishable runtime returned and rendered 6 categories and 16 items. The application still uses no privileged fallback and made no business-data or RLS change.
-
-This current access depends on table grants and is not least privilege. HEAD-only/no-body checks found unrelated inventory, recipe, expense, order, order-item, and release tables publicly reachable. Restoring RLS and adding tested, explicit catalog-only anonymous `SELECT` policies is a production security blocker. **Update (2026-10-24):** RLS is back on for every public table, and guests can read only the menu and the POS releases (PR #41).
-
-## Running the Development Server
-
-```bash
+cp .env.example .env.local   # then fill in the values
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The routes are `/`, `/menu`, `/about`, `/gallery`, `/contact`, `/cart`, and `/checkout`.
+Open <http://localhost:3000>.
+
+### Environment
+
+`.env.example` lists every name. The browser reads only the `NEXT_PUBLIC_` values: the Supabase URL and publishable key, `NEXT_PUBLIC_ONLINE_ORDERING` (`enabled` turns on Place order), `NEXT_PUBLIC_CHECKOUT_COINS` and `NEXT_PUBLIC_AD_KEY`. Everything else is server-only:
+
+- `SUPABASE_SECRET_KEY` for the order and Messenger routes. It must never reach browser code or take a `NEXT_PUBLIC_` prefix.
+- `MESSENGER_APP_SECRET`, `MESSENGER_VERIFY_TOKEN` and `MESSENGER_PAGE_ACCESS_TOKEN` for the Messenger webhook.
+- `GEMINI_API_KEY` and `GEMINI_MODELS` for smart replies, both optional (ADR-031).
+
+`.env.local` and other files with values are ignored by Git. Credentials are never committed.
 
 ## Quality Checks
 
@@ -110,66 +171,58 @@ npm run audit
 npm run lint
 npm run typecheck
 npm run test
-npm run test:coverage
 npm run build
 python3 scripts/validate_phase0_docs.py
-```
-
-As of PR #32, formatting, the dependency audit (0 vulnerabilities, dev tooling included), lint, type checking, 152 of 152 unit and component tests in 21 files, the production build with 9 of 9 static pages, 32 of 32 Playwright tests and the documentation validator all pass. GitHub Actions runs the same checks, except Playwright, on pull requests to `main` and on pushes to `main` and `feat/**` branches.
-
-## End-to-End Tests
-
-Install Chromium once on a new workstation, then run:
-
-```bash
-npx playwright install chromium
+npx playwright install chromium   # once per workstation
 npm run test:e2e
 ```
 
-The suite builds the production application, starts it locally and runs two Playwright projects. `chromium` covers the public routes, the menu, the phone order flow and tap targets with reduced motion on, so it sees the static page. `chromium-3d` turns motion back on and renders the WebGL scenes through SwiftShader software rendering, so it needs no GPU. Generated reports and test results are ignored by Git.
+GitHub Actions runs these checks on every pull request and push to `main`, plus the Android unit tests, release build and lint. On `main` at `a382c25` (2026-11-25), CI passed 1,209 unit and component tests in 124 files and 78 Playwright tests, and the docs validator counted 124 functional and 40 non-functional requirements.
+
+The Playwright suite builds the production app and runs two projects. `chromium` covers the pages and the order flow with reduced motion. `chromium-3d` renders the WebGL scenes through SwiftShader software rendering, so it needs no GPU.
 
 ## Documentation
 
-- [`docs/srs.md`](docs/srs.md) — master Software Requirements Specification
-- [`docs/functional-requirements.md`](docs/functional-requirements.md) — testable requirements and implementation status
-- [`docs/system-architecture.md`](docs/system-architecture.md) — current architecture and trust boundaries
-- [`docs/database-design.md`](docs/database-design.md) — discovered read-only menu schema boundary
-- [`docs/security-and-privacy.md`](docs/security-and-privacy.md) — public-key, RLS, secret, browser-storage, and privacy controls
-- [`docs/software-and-apis.md`](docs/software-and-apis.md) — installed libraries, APIs, and third-party assets
-- [`docs/development-standards.md`](docs/development-standards.md) — coding, branching, and review standards
-- [`docs/testing-strategy.md`](docs/testing-strategy.md) and [`docs/test-cases.md`](docs/test-cases.md) — verification plan and cases
-- [`docs/code-review.md`](docs/code-review.md) — self-inspection and teammate review record
-- [`docs/phase-2-qa-report.md`](docs/phase-2-qa-report.md) — Renier's independent Phase 2 QA report
-- [`docs/evidence/phase-2-implementation.md`](docs/evidence/phase-2-implementation.md) — Phase 2 implementation and QA handoff record
-- [`docs/evidence/phase-3-verification.md`](docs/evidence/phase-3-verification.md) — Phase 3 evidence for each pull request
-- [`docs/evidence/phase-4-verification.md`](docs/evidence/phase-4-verification.md) — Phase 4 evidence for each pull request
-- [`docs/evidence/phase-5-verification.md`](docs/evidence/phase-5-verification.md) — Phase 5 evidence for each pull request
-- [`docs/evidence/phase-6-verification.md`](docs/evidence/phase-6-verification.md) — Phase 6 evidence for each pull request
-- [`docs/evidence/phase-7-verification.md`](docs/evidence/phase-7-verification.md) — Phase 7 evidence for each pull request
-- [`docs/evidence/phase-8-verification.md`](docs/evidence/phase-8-verification.md) — Phase 8 evidence for each pull request
-- [`docs/play-store.md`](docs/play-store.md) — the Google Play build, signing, the Play Console answers and the store listing
-- [`docs/decisions.md`](docs/decisions.md) — architecture decision records
-- [`docs/development-log.md`](docs/development-log.md) — truthful milestone history
+| Area     | Documents                                                                                                                                                                                                                                                                                                                                                                                                         |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Overview | [Project overview](docs/project-overview.md), [SRS](docs/srs.md), [Functional requirements](docs/functional-requirements.md), [Non-functional requirements](docs/non-functional-requirements.md), [Execution paths](docs/execution-paths.md)                                                                                                                                                                      |
+| Design   | [System architecture](docs/system-architecture.md), [Database design](docs/database-design.md), [Decisions (ADRs)](docs/decisions.md), [Emerging technologies](docs/emerging-technologies.md), [Software and APIs](docs/software-and-apis.md), [Hardware](docs/hardware.md)                                                                                                                                       |
+| Security | [Security and privacy](docs/security-and-privacy.md)                                                                                                                                                                                                                                                                                                                                                              |
+| Quality  | [Testing strategy](docs/testing-strategy.md), [Test cases](docs/test-cases.md), [Code review](docs/code-review.md), [Phase 2 QA report](docs/phase-2-qa-report.md)                                                                                                                                                                                                                                                |
+| Evidence | Phases [0](docs/evidence/phase-0-verification.md), [1](docs/evidence/phase-1-verification.md), [2](docs/evidence/phase-2-verification.md), [3](docs/evidence/phase-3-verification.md), [4](docs/evidence/phase-4-verification.md), [5](docs/evidence/phase-5-verification.md), [6](docs/evidence/phase-6-verification.md), [7](docs/evidence/phase-7-verification.md), [8](docs/evidence/phase-8-verification.md) |
+| Process  | [Development standards](docs/development-standards.md), [Development log](docs/development-log.md), [Contributing](CONTRIBUTING.md), [Google Play](docs/play-store.md), [Android app](android/README.md)                                                                                                                                                                                                          |
 
 ## Current Limitations
 
 The current release does not include:
 
 - online payment processing or direct rider booking;
-- account closure, coin corrections by staff and coin expiry (profiles, order history, tracking, favorites, coins and rewards, reviews and the in-app data request form are done);
+- account closure, coin corrections by staff and coin expiry;
 - audit records for menu and price edits (FR-079, FR-087); order status changes and website content edits are audited;
 - a POS screen for reviews: staff can hide a review only in the database;
 - a closure longer than a day: the POS's Closed today switch turns off at midnight, so a longer closure turns every day off in the POS hours;
 - Messenger replies for every customer: while the Meta app has Standard Access, only people with a role on the app get replies, and reaching everyone needs Meta App Review;
-- the Android app on Google Play: it is installed and updated from the website;
+- the Android app on Google Play: it is installed and updated from the website until the Play Console account is ready;
 - frame rates measured on real phones with the 3D frame-rate safeguard (PR #191); and
 - an end-to-end test of a POS or network outage (FR-077), and the manual checks still marked Not run yet in the test cases, which need a real phone, the Messenger Page or the Meta app.
 
-The website, the app and Messenger show the hours saved in the POS. The built-in fallback is 11 AM to 9 PM Monday to Friday and 1 PM to 9 PM on Sunday, closed every Saturday. Customers are directed to the official Facebook page or the shop contact details for any schedule changes.
+The website, the app and Messenger show the hours saved in the POS. Customers are directed to the official Facebook page or the shop contact details for any schedule changes.
+
+## Team
+
+Roles come from each member's merged pull requests on GitHub (counted on 2026-11-30).
+
+| Member                                        | Merged PRs | Work in the merged pull requests                                                                                                                                                                                                                              |
+| --------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rodnee ([@eendor](https://github.com/eendor)) | 159        | Lead developer: the specification and architecture, the Supabase backend and RLS, the order API and Place order, the 3D and motion layer, the POS integration, the Messenger assistant with Gemini, the games and coins, and the Android app and its releases |
+| Renier                                        | 11         | Phase 2 independent QA and the integrated QA for Phases 3, 4, 5, 7 and 8; cart quantity tests, cart line editing, live order tracking, loyalty points and rewards, and a Home hero fix                                                                        |
+| Shan                                          | 8          | The Phase 2 content register, checkout validation, the order confirmation page, order history and reorder, the installable web app with an offline page, and the documentation closeouts for Phases 5, 7 and 8                                                |
+| Van                                           | 5          | The Phase 2 project management plan, the cart drawer, cart page and checkout, sign-up, sign-in and password reset, customer profiles with checkout prefill, and ratings and reviews                                                                           |
+| Rizjie                                        | 4          | Phase 2 presentation notes and a review of the live site (the Phase 2 presentation did not take place), the Menu cart bar and checkout step marker, customer favorites, and the account home with data requests                                               |
 
 ## Contributing
 
-Use focused branches (`feat/`, `fix/`, `docs/`, `test/`, or `integration/`), commit subjects that start with `feat:`, `fix:`, `style:`, `docs:`, `test:`, or `chore:`, appropriate automated tests, and pull requests for reviewable work. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/development-standards.md`](docs/development-standards.md).
+Use focused branches (`feat/`, `fix/`, `docs/`, `test/`, `chore/` or `integration/`), commit subjects that start with `feat:`, `fix:`, `style:`, `docs:`, `test:` or `chore:`, tests for the change, and a pull request for review. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/development-standards.md`](docs/development-standards.md).
 
 ## License
 
