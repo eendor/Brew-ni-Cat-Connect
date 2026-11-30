@@ -1526,6 +1526,23 @@ textarea:focus-visible {
   opacity: 1;
 }
 
+/* Before hydration the HTML holds both signs; this keeps the one the visitor
+   will get, so the page doesn't move when the 3D sign takes over */
+.visit-stage--pending .visit-stage__fallback {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visit-stage--pending .visit-stage__fallback {
+    display: grid;
+  }
+
+  .visit-stage--pending .visit-stage__canvas,
+  .visit-stage--pending .visit-stage__flip {
+    display: none;
+  }
+}
+
 /* Static sign: plain type on the page, no panel or frame around it */
 .visit-stage__fallback {
   display: grid;
