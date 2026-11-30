@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 
 import { useCurtainHold } from "@/components/motion/use-curtain-hold";
@@ -53,21 +52,7 @@ export function MenuHero() {
           </div>
         ) : null}
         <div className="menu-hero__hud">
-          <nav aria-label="Breadcrumb">
-            <ol className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
-              <li>
-                <Link
-                  href="/"
-                  className="inline-flex min-h-11 min-w-11 items-center rounded-sm font-semibold underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--text-strong)]"
-                >
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page">Menu</li>
-            </ol>
-          </nav>
-          <p className="eyebrow mt-4" data-rise="">
+          <p className="eyebrow" data-rise="">
             Current catalog
           </p>
           <h1 id="page-heading" className="menu-hero__title" data-split="">

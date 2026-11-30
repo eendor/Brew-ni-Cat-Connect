@@ -83,7 +83,7 @@ describe("3D layer (TC-P4-006 – TC-P4-010)", () => {
       hours: "11 AM – 9 PM",
       days: "Monday to Friday",
       others: "Sunday 1 PM – 9 PM",
-      closedDay: "Saturday",
+      closed: "Every Saturday",
       shopSign: "Brew ni Cat",
       neighborSign: "Pulido Eatery",
       street: "Abellera St",
@@ -103,9 +103,33 @@ describe("3D layer (TC-P4-006 – TC-P4-010)", () => {
       ),
     ).toMatchObject({
       others: "Saturday 8 AM – 12:30 PM",
-      closedDay: "Sunday",
+      closed: "Every Sunday",
       neighborSign: "the Town Plaza",
     });
+    // open on fewer days than closed: the sign names the open days
+    const only = (open: Partial<typeof fallbackShop.hours.days>) =>
+      visitFacts(
+        {
+          ...fallbackShop.hours,
+          days: {
+            monday: null,
+            tuesday: null,
+            wednesday: null,
+            thursday: null,
+            friday: null,
+            saturday: null,
+            sunday: null,
+            ...open,
+          },
+        },
+        fallbackShop.address,
+      ).closed;
+    const day = { opens: "07:00", closes: "21:00" };
+    expect(only({ wednesday: day })).toBe("Except Wednesday");
+    expect(only({ friday: day, sunday: day })).toBe("Except Fri & Sun");
+    expect(
+      only({ monday: day, tuesday: day, wednesday: day, thursday: day }),
+    ).toBe("Every Fri–Sun");
     render(<VisitStage facts={facts} />);
     expect(screen.queryByRole("button", { name: "Flip the sign" })).toBeNull();
   });
