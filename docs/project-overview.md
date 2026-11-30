@@ -4,12 +4,12 @@
 **Academic title:** Development of an Omnichannel Online Ordering and Intelligent Customer Engagement System for Brew ni Cat Coffee Shop\
 **Course:** ICT05a Applications Development & Emerging Technologies\
 **Version:** 0.1 Draft\
-**Status:** Version 0.1 Draft — Phases 1 and 2 merged; Phase 3 browser-side ordering and the 3D and motion layer merged, server-side order creation planned\
-**Last updated:** 2026-10-23
+**Status:** Version 0.1 Draft — live for pickup orders since 2026-11-02 on the website, the Android app and Messenger, linked to the POS (§11); Phase 9 (QA) in progress\
+**Last updated:** 2026-11-30
 
 ## 1. Purpose
 
-Brew ni Cat Connect is a customer-facing digital platform that will establish an official web presence for Brew ni Cat Coffee Shop and progressively support a consistent customer journey across the website, a future Android application, and a future Facebook Messenger assistant.
+Brew ni Cat Connect is a customer-facing digital platform that gives Brew ni Cat Coffee Shop an official web presence and one customer journey across the website, an Android application, and a Facebook Messenger assistant.
 
 The platform is intended to solve these documented problems:
 
@@ -24,12 +24,12 @@ No unverified claim is made about current business processes, transaction volume
 
 | Role | Intended interaction | Current status |
 | --- | --- | --- |
-| Visitor | View confirmed public business information and the read-only current menu | Phase 2 implemented surface; publishable runtime renders 6 categories/16 items; RLS-disabled production security blocker remains (closed on 2026-10-24 by PR #41) |
-| Customer | Order, track orders, and use account features when implemented | Phase 3 browser-side cart and checkout merged: the customer prepares an order summary and sends it to the shop; server-side orders, tracking and accounts are Planned |
-| Shop staff | Receive and update online orders through an approved integration workflow | Planned; workflow requires POS analysis |
+| Visitor | View confirmed public business information and the read-only current menu | Live: Home, Menu, About, Reviews, Gallery and Contact, with the live menu; RLS has been on since 2026-10-24 (PR #41) |
+| Customer | Order, track orders, and use account features when implemented | Live since 2026-11-02: pickup orders on the website, in the Android app and on Messenger, live order tracking, accounts, order history and reorder, favorites, coins and rewards, and reviews |
+| Shop staff | Receive and update online orders through an approved integration workflow | Live: online orders arrive in the POS, where staff accept them and update their status |
 | Business owner/authorized manager | Confirm business content, scope, policies, and integration decisions | Required stakeholder |
-| Development team | Design, implement, test, review, deploy, and maintain the system | Active through Phase 3 |
-| Academic evaluators | Assess requirements, design evidence, tests, and process artifacts | Planned repository audience |
+| Development team | Design, implement, test, review, deploy, and maintain the system | Active through Phase 9 |
+| Academic evaluators | Assess requirements, design evidence, tests, and process artifacts | Final presentation on 2026-12-02 |
 
 Role names describe system responsibilities and do not define specific people or permissions. Authorization rules will be specified before protected features are implemented.
 
@@ -49,7 +49,7 @@ Role names describe system responsibilities and do not define specific people or
 - an Android customer application using the shared backend; and
 - testing, security, privacy, deployment, maintenance, and academic evidence.
 
-These items are planned roadmap scope, not implemented functionality.
+These items are planned roadmap scope, not implemented functionality. **Update (2026-11-30):** all of them are now built and live, with the limits in §11.
 
 ### 3.2 Initial release sequence
 
@@ -78,7 +78,7 @@ Connect will interact through an explicitly designed integration boundary. Direc
 
 ## 5. Business-information boundary
 
-The Phase 2 client brief confirms the public address and landmark, contact details, Facebook/TikTok destinations, Cash/GCash acceptance, ₱10 takeout box, opening-hours notice, official logo, approved shop/customer imagery, and customer-arranged external-rider information. The existing Supabase catalog is the current menu source; its publishable runtime now returns 6 categories and 16 items after RLS was manually disabled.
+The Phase 2 client brief confirms the public address and landmark, contact details, Facebook/TikTok destinations, Cash/GCash acceptance, ₱10 takeout box, opening-hours notice, official logo, approved shop/customer imagery, and customer-arranged external-rider information. The existing Supabase catalog is the current menu source; its publishable runtime now returns 6 categories and 16 items after RLS was manually disabled. **Update (2026-10-24):** RLS is back on (PR #41), and the publishable key reads only public content.
 
 The following values remain unresolved:
 
@@ -140,3 +140,14 @@ The published rider information does not enable delivery: the customer messages 
 Phase 2 merged on 2026-09-16 as `ae002f1` through Pull Request #2, after Renier's independent QA (Pull Request #6). Phase 3 adds browser-side ordering: the ordering core and cart domain (Pull Request #7), Van's cart drawer, cart page and checkout (Pull Request #14), and Shan's checkout validation (Pull Request #20). Prices come only from the current catalog. Checkout asks for a name, a Philippine mobile number and optional notes, plus a delivery address for rider delivery, which stay in the browser, and ends in an order summary that the customer copies and sends to Brew ni Cat through Facebook Messenger or by phone, or, for rider delivery, to a local rider. No order, name, phone number or address is sent to Supabase or any other server; server-side order creation, online payment and order tracking remain Planned.
 
 Pull Request #23 adds the Night Shift Glow redesign on a decorative three.js and GSAP layer (ADR-014 and ADR-015); every page keeps its HTML content and controls without it. Pull Request #68 replaces that dark look with the light Daylight Glass theme (ADR-022): the shop's cream and deep green, with frosted glass panels over soft window light, on the same 3D layer. Pull Request #24 adds phone checks and 44 px tap targets and removes duplicate photographs, leaving 30 curated gallery photographs. Pull Request #25 updates the rider flow: a local rider orders at the shop for the customer and delivers it, checkout asks for a delivery address only for rider delivery, and the checkout and contact pages list the three local rider services with their names and logos. Pull Request #26 adds decorative Facebook, TikTok and contact icons (Lucide and Simple Icons shapes copied inline, not an npm package) beside the existing links and visit facts. The Phase 2 RLS blocker in §9 still stands. **Update (2026-10-24):** it is closed by PR #41. Pull Request #71 restyles every page after Apple's iOS 27 and adds a night theme with a day/night toggle (ADR-023 and ADR-024).
+
+## 11. Current State (2026-11-30)
+
+Online pickup orders opened on 2026-11-02. These parts are live:
+
+- **Website:** Home, Menu, About, Reviews, Gallery and Contact; the cart, checkout and Place order; live order tracking; accounts with order history, reorder, favorites, coins, rewards and reviews; and games to play while an order is prepared.
+- **Android app:** Connect for Android 1.0.8, a native app on the same backend, installed from the APK on the website. The Google Play listing waits for the owner's Play account.
+- **Messenger assistant:** answers menu, hours and order questions with Gemini and takes orders. Until Meta's app review, it answers only people with a role on the Meta app.
+- **POS:** online orders arrive in the shop's POS, where staff accept them and move them along.
+
+Online payment and in-app delivery are still out of scope (§6). Phase 9 (QA) is in progress, and the final presentation is on 2026-12-02. [`development-log.md`](development-log.md) records every change since.

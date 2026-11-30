@@ -1,9 +1,11 @@
 # Brew ni Cat Connect — Expected Execution Paths
 
 **Version:** 0.1 Draft\
-**Date:** 2026-08-18; Phase 3 path added 2026-10-18; cart after the summary updated 2026-10-28\
+**Date:** 2026-08-18; Phase 3 path added 2026-10-18; cart after the summary updated 2026-10-28; status note 2026-11-30\
 **Document status:** Planning baseline\
 **Implementation status:** Phases 1 and 2 are merged; Phase 2 passed Renier's independent QA (PR #6). The Phase 2 discovery routes and read-only menu path are live (§18). Phase 3 adds a browser-side ordering path that ends in an order summary the customer sends to the shop (§19). The server-validated ordering path in §4 and the later paths remain Planned or Deferred.
+
+**Current status (2026-11-30):** The website, the Android app (1.0.8) and the POS integration are live, online pickup orders opened on 2026-11-02, and the Messenger assistant answers people with a role on the Meta app. Phase 9 (QA) is in progress, and the final presentation is on 2026-12-02. The sections below keep their dated history, and [`development-log.md`](development-log.md) records every later change.
 
 ## 1. Purpose and notation
 

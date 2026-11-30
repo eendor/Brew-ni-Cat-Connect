@@ -26,3 +26,5 @@ None.
 - Renier: the Phase 7 integrated QA on `main`, branch `test/p7-integrated-qa-main`, which adds section 43 of `docs/test-cases.md`. This docs closeout is also waiting for that merge before its final run.
 
 Update 2026-11-13: the rows for #113 to #118, #121 and #128 were added before the merge. The Phase 7 integrated QA has no branch yet, so Phase 7 is not closed.
+
+Update 2026-11-30: Renier's Phase 7 integrated QA merged in [#147](https://github.com/eendor/Brew-ni-Cat-Connect/pull/147) as section 46 of `docs/test-cases.md`, and all 10 checks passed.
