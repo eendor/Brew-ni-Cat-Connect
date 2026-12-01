@@ -32,7 +32,7 @@ The customer platform for Brew ni Cat Coffee Shop in Kabacan, Cotabato. It works
 
 **Academic title:** Development of an Omnichannel Online Ordering and Intelligent Customer Engagement System for Brew ni Cat Coffee Shop\
 **Course:** ICT05a Applications Development & Emerging Technologies\
-**Status:** Live for pickup orders since 2026-11-02. Phase 9 (final QA) is in progress, and the final presentation is on 2026-12-02.\
+**Status:** Live for pickup orders since 2026-11-02. Phase 9 (final QA) is in progress, and the final presentation is on 2026-12-03.\
 **Android app:** v1.0.8, Android 8.0 or later, installed and updated from the website\
 **Specification version:** 0.1 Draft (living specification)\
 **Last updated:** 2026-11-30

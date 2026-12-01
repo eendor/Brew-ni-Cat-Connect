@@ -29,7 +29,7 @@ No unverified claim is made about current business processes, transaction volume
 | Shop staff | Receive and update online orders through an approved integration workflow | Live: online orders arrive in the POS, where staff accept them and update their status |
 | Business owner/authorized manager | Confirm business content, scope, policies, and integration decisions | Required stakeholder |
 | Development team | Design, implement, test, review, deploy, and maintain the system | Active through Phase 9 |
-| Academic evaluators | Assess requirements, design evidence, tests, and process artifacts | Final presentation on 2026-12-02 |
+| Academic evaluators | Assess requirements, design evidence, tests, and process artifacts | Final presentation on 2026-12-03 |
 
 Role names describe system responsibilities and do not define specific people or permissions. Authorization rules will be specified before protected features are implemented.
 
@@ -150,4 +150,4 @@ Online pickup orders opened on 2026-11-02. These parts are live:
 - **Messenger assistant:** answers menu, hours and order questions with Gemini and takes orders. Until Meta's app review, it answers only people with a role on the Meta app.
 - **POS:** online orders arrive in the shop's POS, where staff accept them and move them along.
 
-Online payment and in-app delivery are still out of scope (§6). Phase 9 (QA) is in progress, and the final presentation is on 2026-12-02. [`development-log.md`](development-log.md) records every change since.
+Online payment and in-app delivery are still out of scope (§6). Phase 9 (QA) is in progress, and the final presentation is on 2026-12-03. [`development-log.md`](development-log.md) records every change since.

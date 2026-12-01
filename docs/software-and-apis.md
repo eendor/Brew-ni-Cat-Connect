@@ -5,7 +5,7 @@
 **Last updated:** 2026-11-30 (status note); 2026-10-24 (PR #41 adds `POST /api/orders`, the order database functions and PGlite for database tests)\
 **Update (2026-10-24):** RLS is back on for every public table, so the RLS blocker in the status above is closed (§12).
 
-**Current status (2026-11-30):** The website, the Android app (1.0.8) and the POS integration are live, online pickup orders opened on 2026-11-02, and the Messenger assistant answers people with a role on the Meta app. Phase 9 (QA) is in progress, and the final presentation is on 2026-12-02. The sections below keep their dated history, and [`development-log.md`](development-log.md) records every later change.
+**Current status (2026-11-30):** The website, the Android app (1.0.8) and the POS integration are live, online pickup orders opened on 2026-11-02, and the Messenger assistant answers people with a role on the Meta app. Phase 9 (QA) is in progress, and the final presentation is on 2026-12-03. The sections below keep their dated history, and [`development-log.md`](development-log.md) records every later change.
 
 ## 1. Current technology state
 
