@@ -4,7 +4,7 @@
 **Status:** Planned; no special project hardware selected\
 **Last updated:** 2026-11-30
 
-**Current status (2026-11-30):** Still no special hardware: the system runs on Vercel and Supabase, and customers and staff use their own phones and computers (the Android app needs Android 8.0 or later). The website, the Android app (1.0.8) and the POS integration are live, online pickup orders opened on 2026-11-02, and the Messenger assistant answers people with a role on the Meta app. Phase 9 (QA) is in progress, and the final presentation is on 2026-12-02. The sections below keep their dated history, and [`development-log.md`](development-log.md) records every later change.
+**Current status (2026-11-30):** Still no special hardware: the system runs on Vercel and Supabase, and customers and staff use their own phones and computers (the Android app needs Android 8.0 or later). The website, the Android app (1.0.8) and the POS integration are live, online pickup orders opened on 2026-11-02, and the Messenger assistant answers people with a role on the Meta app. Phase 9 (QA) is in progress, and the final presentation is on 2026-12-03. The sections below keep their dated history, and [`development-log.md`](development-log.md) records every later change.
 
 ## 1. Decision summary
 

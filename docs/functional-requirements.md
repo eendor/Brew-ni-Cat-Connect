@@ -5,7 +5,7 @@
 - **Phase:** Living requirements through Phase 3
 - **Status note:** Phases 1 and 2 are merged; Phase 2 passed Renier's independent QA (PR #6). Phase 3 browser-side ordering requirements are In development (client-side) where marked, and server-side ordering remains Planned (§15). Later and conditional capabilities remain Planned or Deferred.
 
-**Current status (2026-11-30):** The website, the Android app (1.0.8) and the POS integration are live, online pickup orders opened on 2026-11-02, and the Messenger assistant answers people with a role on the Meta app. Phase 9 (QA) is in progress, and the final presentation is on 2026-12-02. The sections below keep their dated history, and [`development-log.md`](development-log.md) records every later change.
+**Current status (2026-11-30):** The website, the Android app (1.0.8) and the POS integration are live, online pickup orders opened on 2026-11-02, and the Messenger assistant answers people with a role on the Meta app. Phase 9 (QA) is in progress, and the final presentation is on 2026-12-03. The sections below keep their dated history, and [`development-log.md`](development-log.md) records every later change.
 
 ## 1. Requirement conventions
 

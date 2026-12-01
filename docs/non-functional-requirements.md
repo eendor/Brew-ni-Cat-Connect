@@ -6,7 +6,7 @@
 - **Status note:** All requirements are **Planned** and represent initial engineering acceptance targets, not measured results. Targets that depend on hosting/service-plan or owner policy must be reviewed before production release.
 - **Status update (2026-10-18):** The status column is unchanged, because no target has yet been signed off against the full method in its row. Phases 1 to 3 run checks that bear on several targets: the dependency audit (NFR-020), keyboard and focus checks (NFR-030), reduced motion (NFR-032), responsive layout checks (NFR-034), format, lint and type checks (NFR-037) and the production build (NFR-039). The results are in [`test-cases.md`](test-cases.md) and [`testing-strategy.md`](testing-strategy.md).
 
-**Current status (2026-11-30):** The website, the Android app (1.0.8) and the POS integration are live, online pickup orders opened on 2026-11-02, and the Messenger assistant answers people with a role on the Meta app. Phase 9 (QA) is in progress, and the final presentation is on 2026-12-02. The sections below keep their dated history, and [`development-log.md`](development-log.md) records every later change.
+**Current status (2026-11-30):** The website, the Android app (1.0.8) and the POS integration are live, online pickup orders opened on 2026-11-02, and the Messenger assistant answers people with a role on the Meta app. Phase 9 (QA) is in progress, and the final presentation is on 2026-12-03. The sections below keep their dated history, and [`development-log.md`](development-log.md) records every later change.
 
 ## 1. Measurement conventions
 

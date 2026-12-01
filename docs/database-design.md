@@ -4,7 +4,7 @@
 **Last updated:** 2026-11-30
 **Status:** Phase 2 read-only catalog discovery and live public verification; no schema implementation or migration. RLS is currently manually disabled on the relevant catalog tables, which is a production security blocker.
 
-**Current status (2026-11-30):** RLS has been back on for every public table since PR #41 (2026-10-24), so the manually disabled RLS in the status above is history. The website, the Android app (1.0.8) and the POS integration are live, online pickup orders opened on 2026-11-02, and the Messenger assistant answers people with a role on the Meta app. Phase 9 (QA) is in progress, and the final presentation is on 2026-12-02. The sections below keep their dated history, and [`development-log.md`](development-log.md) records every later change.
+**Current status (2026-11-30):** RLS has been back on for every public table since PR #41 (2026-10-24), so the manually disabled RLS in the status above is history. The website, the Android app (1.0.8) and the POS integration are live, online pickup orders opened on 2026-11-02, and the Messenger assistant answers people with a role on the Meta app. Phase 9 (QA) is in progress, and the final presentation is on 2026-12-03. The sections below keep their dated history, and [`development-log.md`](development-log.md) records every later change.
 
 ## 1. Scope
 
