@@ -54,6 +54,11 @@ async function mockMenu(page: Page) {
   await page.route("**/rest/v1/rpc/item_rating_summary*", (route) =>
     route.fulfill({ json: [] }),
   );
+  // The sign rereads the POS hours in the browser; an empty answer keeps
+  // the server's copy.
+  await page.route("**/rest/v1/site_content*", (route) =>
+    route.fulfill({ json: [] }),
+  );
 }
 
 function collectErrors(page: Page) {
