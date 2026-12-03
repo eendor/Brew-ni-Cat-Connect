@@ -2418,3 +2418,13 @@ This log records completed work and observed evidence. Planned work is explicitl
 - **Testing:** `npm audit fix`, then `npm audit --omit=dev --audit-level=high` (no findings) and `npm audit` (3 moderate and 1 high left, no critical).
 - **Known limitations:** `vite` 8.2.2 (high) and `vitest` and `@vitest/coverage-v8` 4.1.11 (moderate) are still flagged. They run only in tests and the local dev tools, not on the live site, and their fixes need version bumps beyond the exact versions in `package.json`, so I left them until after the presentation.
 - **Next action:** After the presentation, bump `vite` and `vitest` and check that CI still passes.
+
+## 2026-12-03 — Live open and closed sign, and the owner conversation
+
+- **Phase:** 9
+- **Task:** Turn the sign to CLOSED now that the presentation moved, make it follow the hours and the Closed today switch saved in the POS, and add our conversation with the owner to the docs.
+- **Summary:** The final presentation did not take place on 2026-12-03, so I set Thursday back to closed in the POS; every day is closed now. The OPEN / CLOSED sign on Home and Contact used to start on OPEN and only turned when a visitor pressed Flip the sign. It now reads the saved hours and the Closed today switch in the browser, starting from the server's copy and checking again every 15 seconds while the tab is visible, and turns to the side that is true right now. A change in the POS reaches an open page without a reload. The visitor can still flip it by hand. Without 3D, the plain sign shows CLOSED with the reason or "After hours", and the open hours under it. The 3D sign's closed side already had its text sized to fit, so no new text was added to it. The screenshots of our Messenger conversation with the owner from 18 and 25 November are in `docs/evidence/phase-9/owner-chat/`.
+- **Tests:** TC-P4-004's flip check no longer assumes the sign starts on OPEN; it checks that the button turns it over either way.
+- **Testing:** `npx prettier --write` and `npx eslint` on the changed files, `npx tsc --noEmit`, and `npx vitest run tests/unit/three-layer.test.tsx`. CI runs the rest.
+- **Known limitations:** The sign checks every 15 seconds, so a change in the POS can take that long to show. The renovation notice is still on the website.
+- **Next action:** Set the hours again once the new presentation date is known.

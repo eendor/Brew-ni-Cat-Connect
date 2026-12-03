@@ -680,13 +680,17 @@ test("TC-P4-004 — gallery ring and visit sign stay keyboard operable", async (
   ).toBeGreaterThanOrEqual(12);
 
   await page.goto("/contact");
-  const flip = page.getByRole("button", { name: "Flip the sign" });
-  await expect(flip).toBeVisible({ timeout: 45_000 });
+  // the sign starts on whichever side is true right now (it follows the
+  // POS hours), so the test only checks that the button turns it over
+  const flip = page.locator(".visit-stage__flip");
+  await expect(flip).toBeEnabled({ timeout: 45_000 });
+  const before = await flip.getAttribute("aria-pressed");
   await flip.focus();
   await page.keyboard.press("Enter");
-  await expect(
-    page.getByRole("button", { name: "Show the open side" }),
-  ).toHaveAttribute("aria-pressed", "true");
+  await expect(flip).toHaveAttribute(
+    "aria-pressed",
+    before === "true" ? "false" : "true",
+  );
   // the real hours text never depends on the 3D sign
   await expect(
     page.getByRole("main").getByText(/Closed every Saturday\./),

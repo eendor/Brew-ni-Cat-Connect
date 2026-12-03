@@ -582,6 +582,15 @@ export async function initVisit(
     st.swingV += 1.4;
     return st.flipTarget === 1;
   };
+  /** Turns the given side to the front; a swing only when it changes. */
+  const show = (closed: boolean) => {
+    const target = closed ? 1 : 0;
+    if (st.flipTarget !== target) {
+      st.flipTarget = target;
+      st.swingV += 1.4;
+    }
+    return closed;
+  };
 
   function frame(dt: number, sectionProgress: number) {
     st.time += dt;
@@ -611,6 +620,7 @@ export async function initVisit(
   return {
     frame,
     toggle,
+    show,
     dispose() {
       observer.disconnect();
       disposeScene(scene, renderer);

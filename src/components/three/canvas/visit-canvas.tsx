@@ -10,7 +10,11 @@ import { useScene } from "./use-scene";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export type VisitControls = { toggle: () => boolean };
+export type VisitControls = {
+  toggle: () => boolean;
+  /** Turns the CLOSED side (true) or the OPEN side (false) to the front. */
+  show: (closed: boolean) => boolean;
+};
 
 type VisitCanvasProps = Readonly<{
   facts: VisitFacts;
@@ -28,7 +32,10 @@ export default function VisitCanvas({
   const apiRef = useRef<VisitControls | null>(null);
   useImperativeHandle(
     controlsRef,
-    () => ({ toggle: () => apiRef.current?.toggle() ?? false }),
+    () => ({
+      toggle: () => apiRef.current?.toggle() ?? false,
+      show: (closed: boolean) => apiRef.current?.show(closed) ?? false,
+    }),
     [],
   );
   const canvasRef = useScene(

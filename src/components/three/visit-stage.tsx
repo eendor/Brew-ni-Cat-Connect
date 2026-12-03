@@ -1,7 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+import { useLiveShopOpen } from "@/lib/site-content/use-live-shop-open";
 
 import type { VisitControls } from "./canvas/visit-canvas";
 import type { VisitFacts } from "./scenes/visit";
@@ -15,8 +17,9 @@ const noSubscription = () => () => {};
 
 /**
  * Hanging OPEN / CLOSED sign and a small street model of Abellera St. The
- * hours stay as real text beside it; the sign is decorative, and the flip
- * button only changes which side of the sign faces you. Without WebGL (or
+ * hours stay as real text beside it; the sign turns to OPEN or CLOSED from
+ * the POS hours and Closed today switch, and the flip button lets a visitor
+ * turn it over by hand. Without WebGL (or
  * with reduced motion) the sign is plain type set straight on the page.
  */
 export function VisitStage({
@@ -37,6 +40,14 @@ export function VisitStage({
   const controls = useRef<VisitControls>(null);
   const three = enabled && !failed;
   const pending = !hydrated;
+  // The POS's hours and Closed today switch, read live: the sign turns to the
+  // side that is true right now, and the visitor can still flip it.
+  const liveOpen = useLiveShopOpen();
+  const closedNow = liveOpen === false;
+  useEffect(() => {
+    if (!ready || liveOpen === null) return;
+    setShowingClosed(controls.current?.show(!liveOpen) ?? false);
+  }, [ready, liveOpen]);
 
   // The sign's box and the button under it hold their space from the first
   // paint, so the text beside or under the sign doesn't jump when the 3D
@@ -48,10 +59,26 @@ export function VisitStage({
     >
       {pending || !three ? (
         <div className="visit-stage__fallback" aria-hidden="true">
-          <b>{facts.hours ? "OPEN" : "OPENING"}</b>
-          <span>{facts.hours || "Soon"}</span>
-          {facts.days ? <small>{facts.days}</small> : null}
-          {facts.others ? <small>{facts.others}</small> : null}
+          {closedNow ? (
+            <>
+              <b>CLOSED</b>
+              <span>
+                {facts.hours ? facts.closed || "After hours" : "For now"}
+              </span>
+              {facts.hours ? (
+                <small>
+                  Open {facts.days} {facts.hours}
+                </small>
+              ) : null}
+            </>
+          ) : (
+            <>
+              <b>{facts.hours ? "OPEN" : "OPENING"}</b>
+              <span>{facts.hours || "Soon"}</span>
+              {facts.days ? <small>{facts.days}</small> : null}
+              {facts.others ? <small>{facts.others}</small> : null}
+            </>
+          )}
         </div>
       ) : null}
       {pending || three ? (
