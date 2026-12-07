@@ -2428,3 +2428,9 @@ This log records completed work and observed evidence. Planned work is explicitl
 - **Testing:** `npx prettier --write` and `npx eslint` on the changed files, `npx tsc --noEmit`, and `npx vitest run tests/unit/three-layer.test.tsx`. CI runs the rest.
 - **Known limitations:** The sign checks every 15 seconds, so a change in the POS can take that long to show. The renovation notice is still on the website.
 - **Next action:** Set the hours again once the new presentation date is known.
+
+## 2026-12-07 — Live availability on the customer menu
+
+- **Task:** Show availability changes from the shared POS and Stock menu without requiring customers to reload.
+- **Summary:** An open Menu page subscribes to changes in the public `items` table and invalidates its usual Supabase menu read. It keeps the last menu on a temporary network failure and refreshes again on reconnect, when the page becomes visible, and periodically while visible. It still uses the existing rule that a sold-out item is not shown in the orderable catalog. It does not read staff recipe or stock quantities.
+- **Testing:** `tests/unit/menu-live-refresh.test.tsx` fires a fixture Realtime event, checks that the item is taken off the open menu, and checks channel cleanup. All 1,210 Vitest tests passed locally.

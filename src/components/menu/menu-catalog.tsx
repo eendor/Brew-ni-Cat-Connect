@@ -8,6 +8,7 @@ import {
   type ItemRatingSummary,
 } from "@/lib/menu/item-ratings";
 import { isCatTreatsCategory } from "@/lib/menu/map-menu-catalog";
+import { getPublicSupabaseClient } from "@/lib/supabase/public-client";
 import type { MenuCatalog as MenuCatalogModel } from "@/types/menu";
 import { glowForCategory } from "./category-glow";
 import { MenuItemCard } from "./menu-item-card";
@@ -75,12 +76,65 @@ export function MenuCatalog({
       })
       .catch(() => {
         if (!controller.signal.aborted) {
-          setViewState({ status: "error" });
+          setViewState((current) =>
+            current.status === "ready" ? current : { status: "error" },
+          );
         }
       });
 
     return () => controller.abort();
   }, [loadMenu, requestVersion]);
+
+  // A sold-out edit changes the same public items table that feeds loadMenu.
+  // Refetch after a join (including reconnect) and on invalidation; keep the
+  // normal menu mapping and filters as the single source of display rules.
+  useEffect(() => {
+    if (loadMenu !== fetchPublicMenu) return;
+    let timer: number | undefined;
+    let stopped = false;
+    const refresh = () => {
+      if (
+        stopped ||
+        document.visibilityState === "hidden" ||
+        timer !== undefined
+      )
+        return;
+      timer = window.setTimeout(() => {
+        timer = undefined;
+        setRequestVersion((v) => v + 1);
+      }, 700);
+    };
+    let removeChannel: (() => void) | undefined;
+    try {
+      const client = getPublicSupabaseClient();
+      const channel = client
+        .channel("public-menu-items")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "items" },
+          refresh,
+        )
+        .subscribe((status) => {
+          if (status === "SUBSCRIBED") refresh();
+        });
+      removeChannel = () => {
+        void client.removeChannel(channel);
+      };
+    } catch {
+      // Poll while visible if Realtime isn't available in this browser.
+    }
+    const interval = window.setInterval(refresh, 60_000);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("online", refresh);
+    return () => {
+      stopped = true;
+      window.clearTimeout(timer);
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("online", refresh);
+      removeChannel?.();
+    };
+  }, [loadMenu]);
 
   // Ratings are extras: if they can't load, the menu shows without stars.
   useEffect(() => {
