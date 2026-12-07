@@ -1,4 +1,5 @@
 import { devices, expect, test, type Page } from "@playwright/test";
+import { mockRealtime } from "./support/realtime";
 
 /**
  * The order flow on a phone: a touch screen, a phone-sized viewport and
@@ -59,6 +60,8 @@ async function mockMenu(page: Page) {
   await page.route("**/rest/v1/site_content*", (route) =>
     route.fulfill({ json: [] }),
   );
+  // The Menu page listens for sold-out changes.
+  await mockRealtime(page);
 }
 
 function collectErrors(page: Page) {

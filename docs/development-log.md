@@ -2434,3 +2434,9 @@ This log records completed work and observed evidence. Planned work is explicitl
 - **Task:** Show availability changes from the shared POS and Stock menu without requiring customers to reload.
 - **Summary:** An open Menu page subscribes to changes in the public `items` table and invalidates its usual Supabase menu read. It keeps the last menu on a temporary network failure and refreshes again on reconnect, when the page becomes visible, and periodically while visible. It still uses the existing rule that a sold-out item is not shown in the orderable catalog. It does not read staff recipe or stock quantities.
 - **Testing:** `tests/unit/menu-live-refresh.test.tsx` fires a fixture Realtime event, checks that the item is taken off the open menu, and checks channel cleanup. All 1,210 Vitest tests passed locally.
+
+## 2026-12-08 — Browser tests answer Realtime
+
+- **Task:** Fix the failed browser-test run after the live menu change.
+- **Summary:** The Menu page now opens a Supabase Realtime socket. CI has no Supabase, so the socket failed and the two phone tests, which fail on any console error, failed with it. The phone tests' menu mock now answers Realtime as well (`tests/e2e/support/realtime.ts`): it accepts joins and heartbeats and sends no changes. The app itself is unchanged.
+- **Testing:** In a clean install built with CI's placeholder settings, `npx playwright test --project=chromium tests/e2e/phone.spec.ts tests/e2e/menu.spec.ts` passed 9 of 9.
